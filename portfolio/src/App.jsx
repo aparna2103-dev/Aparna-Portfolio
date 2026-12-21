@@ -1,4 +1,5 @@
 import './App.css'
+import { useEffect } from 'react'
 import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -8,6 +9,23 @@ import Project from './components/Project'
 import Skills from './components/Skills'
 
 function App() {
+  useEffect(() => {
+    const sections = document.querySelectorAll(
+      '.intro-band, .about-section, .skills-section, .projects-section, .contact-section',
+    )
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible')
+        })
+      },
+      { threshold: 0.14 },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <div className="site-shell">
       <Navbar />
