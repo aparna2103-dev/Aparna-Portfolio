@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ArrowIcon from './ArrowIcon'
 
 const navigation = [
@@ -10,7 +10,28 @@ const navigation = [
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeHref, setActiveHref] = useState('#about')
   const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    const sections = navigation
+      .map((item) => document.querySelector(item.href))
+      .filter(Boolean)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+        if (visible) setActiveHref(`#${visible.target.id}`)
+      },
+      { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <header className="site-header">
@@ -30,7 +51,15 @@ function Navbar() {
       </button>
       <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
         {navigation.map((item) => (
-          <a key={item.href} href={item.href} onClick={closeMenu}>
+          <a
+            key={item.href}
+            href={item.href}
+            className={activeHref === item.href ? 'is-active' : ''}
+            onClick={() => {
+              setActiveHref(item.href)
+              closeMenu()
+            }}
+          >
             {item.label}
           </a>
         ))}

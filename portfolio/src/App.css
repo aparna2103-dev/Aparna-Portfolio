@@ -67,9 +67,65 @@
   transition: color 180ms ease;
 }
 
+.main-nav a {
+  position: relative;
+  padding: 8px 0;
+}
+
+.main-nav a:not(.nav-cta)::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #67d9f4;
+  content: '';
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms ease;
+}
+
 .main-nav a:hover,
+.main-nav a.is-active,
 .back-top:hover {
   color: #61dafb;
+}
+
+.main-nav a.is-active:not(.nav-cta)::after,
+.main-nav a:hover:not(.nav-cta)::after {
+  transform: scaleX(1);
+}
+
+.intro-band,
+.about-section,
+.skills-section,
+.projects-section,
+.contact-section {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-band.is-visible,
+.about-section.is-visible,
+.skills-section.is-visible,
+.projects-section.is-visible,
+.contact-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-card,
+.project-card,
+.contact-row {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease,
+    opacity 500ms ease;
 }
 
 .main-nav .nav-cta {
