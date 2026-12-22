@@ -13,8 +13,8 @@ function Hero() {
           great software.
         </h1>
         <p className="hero-intro">
-          Hi, I&apos;m Aparna Meshram. I work across cloud infrastructure, automation, and
-          delivery to help engineering teams ship reliable software with confidence.
+          Hi, I&apos;m Aparna Meshram, a DevOps Engineer focused on cloud infrastructure,
+          automation, CI/CD, and production reliability.
         </p>
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">
