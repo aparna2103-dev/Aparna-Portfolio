@@ -184,6 +184,30 @@
   z-index: 1;
 }
 
+.hero-copy > * {
+  animation: hero-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-copy > *:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.hero-copy > *:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.hero-copy > *:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+.hero-copy > *:nth-child(5) {
+  animation-delay: 320ms;
+}
+
+.hero-visual {
+  animation: visual-enter 900ms 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .eyebrow,
 .section-kicker {
   margin: 0 0 20px;
@@ -348,6 +372,14 @@
   box-shadow: 0 0 70px rgba(62, 177, 225, 0.17), inset 0 0 35px rgba(99, 215, 245, 0.08);
 }
 
+.orbit-one {
+  animation: orbit-turn 28s linear infinite;
+}
+
+.orbit-two {
+  animation: orbit-turn-reverse 38s linear infinite;
+}
+
 .core-initials {
   color: #f1fbff;
   font-size: 54px;
@@ -377,6 +409,18 @@
   border-radius: 19px;
   background: linear-gradient(145deg, rgba(29, 42, 70, 0.97), rgba(17, 26, 47, 0.96));
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+}
+
+.node-cloud {
+  animation: float-node 4.8s ease-in-out infinite;
+}
+
+.node-code {
+  animation: float-node 5.4s 600ms ease-in-out infinite;
+}
+
+.node-ship {
+  animation: float-node 5s 1.2s ease-in-out infinite;
 }
 
 .orbit-node span {
@@ -790,6 +834,56 @@
   font-size: 10px;
 }
 
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes visual-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes orbit-turn {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes orbit-turn-reverse {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes float-node {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 @media (max-width: 900px) {
   .hero {
     min-height: 560px;
@@ -802,6 +896,7 @@
   }
 
   .hero-visual {
+    animation: none;
     transform: scale(0.82);
   }
 
