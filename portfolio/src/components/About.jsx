@@ -1,39 +1,67 @@
 import ArrowIcon from './ArrowIcon'
 
+const highlights = [
+  { title: 'AWS', detail: 'Cloud infrastructure' },
+  { title: 'Linux', detail: 'System administration' },
+  { title: 'Docker + Kubernetes', detail: 'Containers & orchestration' },
+  { title: 'Jenkins', detail: 'CI/CD automation' },
+  { title: 'Terraform', detail: 'Infrastructure as Code' },
+  { title: 'Application delivery', detail: 'Deployment & troubleshooting' },
+  { title: 'Infrastructure automation', detail: 'Reliability & operations' },
+]
+
 function About() {
   return (
     <section className="about-section section-wrap section-spacing" id="about">
-      <div className="section-heading">
-        <p className="eyebrow">A LITTLE ABOUT ME</p>
-        <h2>Making complex infrastructure<br /><span>feel simple.</span></h2>
+      <div className="about-profile">
+        <div
+          className="profile-image-placeholder"
+          role="img"
+          aria-label="Profile image placeholder for Aparna Meshram"
+        >
+          <span className="profile-image-orbit" aria-hidden="true" />
+          <span className="profile-initials" aria-hidden="true">AM</span>
+          <span className="profile-placeholder-label">PROFILE IMAGE</span>
+        </div>
+        <div className="section-heading">
+          <p className="eyebrow">ABOUT ME</p>
+          <h2>Making complex infrastructure <span>feel reliable.</span></h2>
+        </div>
       </div>
+
       <div className="about-content">
         <p className="about-lead">
-          I'm a passionate DevOps Engineer with over 4 years of experience in IT infrastructure,
-           cloud technologies, automation, and system operations. My journey began with a strong 
-           foundation in Computer Science, and ever since, 
-           I've been fascinated by how DevOps practices bridge the gap between 
-           development and operations to deliver reliable, scalable, and efficient solutions.
+          I&apos;m Aparna Meshram, a DevOps Engineer with 3–5 years of experience across cloud
+          infrastructure, application delivery, and IT operations. I enjoy making systems
+          easier to deploy, support, and maintain.
         </p>
         <p>
-          At Infosys, I've had the opportunity to work on real-world projects involving 
-          infrastructure management, network operations, cloud platforms like AWS and Azure, and
-           troubleshooting complex production environments. My technical expertise includes Linux,
-            Git, Docker, Jenkins, CI/CD pipelines, networking, and monitoring tools. 
-            I enjoy automating repetitive tasks, optimizing infrastructure performance,
-             and ensuring seamless application deployments.
+          My technical experience and interests include AWS cloud infrastructure and Linux
+          administration, along with Docker and Kubernetes for containerization and
+          orchestration. I&apos;m also interested in using Jenkins for CI/CD automation and
+          Terraform to manage infrastructure as code.
         </p>
         <p>
-          My passion lies in building scalable, secure, and highly available infrastructure while
-           improving operational efficiency through automation and continuous improvement. 
-           Whether it's implementing CI/CD pipelines, managing cloud resources, monitoring 
-           system performance, or resolving critical production incidents, I strive to deliver reliable and
-            efficient solutions. I'm continuously exploring emerging DevOps technologies, including
-             Kubernetes, Terraform, Infrastructure as Code (IaC), and cloud-native solutions,
-              to enhance my skills and contribute to modern software delivery
+          I value practical automation, dependable deployments, and infrastructure reliability.
+          Troubleshooting applications and systems is an important part of keeping delivery
+          workflows clear and operations resilient.
         </p>
 
-        <a className="inline-link" href="#contact">Have a project in mind? <ArrowIcon /></a>
+        <div className="about-highlights">
+          <h3>Technical highlights</h3>
+          <ul className="about-highlight-list">
+            {highlights.map((highlight) => (
+              <li className="about-highlight" key={highlight.title}>
+                <span>{highlight.title}</span>
+                <small>{highlight.detail}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <a className="inline-link" href="#contact">
+          Have a project in mind? <ArrowIcon />
+        </a>
       </div>
     </section>
   )
