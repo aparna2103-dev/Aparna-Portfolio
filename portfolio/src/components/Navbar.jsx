@@ -63,6 +63,15 @@ function Navbar() {
             {item.label}
           </a>
         ))}
+        <a
+          className="nav-resume"
+          href="https://example.com/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={closeMenu}
+        >
+          Resume
+        </a>
         <a className="nav-cta" href="#contact" onClick={closeMenu}>
           Let&apos;s talk <ArrowIcon />
         </a>

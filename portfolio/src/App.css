@@ -291,6 +291,18 @@
   box-shadow: 0 12px 32px rgba(55, 169, 219, 0.34);
 }
 
+.button-secondary {
+  border: 1px solid rgba(164, 178, 221, 0.28);
+  background: rgba(22, 30, 52, 0.72);
+  color: #e7ecf8;
+}
+
+.button-secondary:hover {
+  border-color: rgba(97, 218, 251, 0.45);
+  background: rgba(31, 43, 70, 0.86);
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.16);
+}
+
 .text-link,
 .inline-link {
   display: inline-flex;
