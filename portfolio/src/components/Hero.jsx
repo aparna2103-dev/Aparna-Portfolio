@@ -20,8 +20,13 @@ function Hero() {
           <a className="button button-primary" href="#projects">
             Explore my work <ArrowIcon />
           </a>
-          <a className="text-link" href="mailto:aparnameshram2111@gmail.com">
-            Get in touch
+          <a
+            className="button button-secondary"
+            href="https://example.com/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View resume
           </a>
         </div>
         <div className="hero-meta">
